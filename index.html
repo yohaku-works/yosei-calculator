@@ -286,12 +286,14 @@ input {
   -webkit-text-fill-color: #405448;
 }
 
+#selected-days-text:empty { display: none; }
+#days-buttons { margin-bottom: 20px; }
 </style>
 
 </head>
 <body>
 
-  <h1>次回来局日計算機</h1>
+  
  
 
 <label for="visit-date">今回の来局日</label>
@@ -331,15 +333,15 @@ input {
 
 
 <div class="custom-days-area">
-  <label for="custom-days">その他の日数</label>
+  
   <div class="custom-days-row">
-    <input type="number" id="custom-days" min="1" inputmode="numeric" placeholder="日数を入力">
+    <input type="number" id="custom-days" min="1" inputmode="numeric" placeholder="その他の日数" aria-label="その他の日数">
     <button id="custom-days-ok">OK</button>
   </div>
 </div>
 
 
-<p id="selected-days-text">処方日数を選んでね</p>
+<p id="selected-days-text"></p>
 
 <hr>
 <h2>次回来局の目安</h2>
@@ -540,7 +542,7 @@ window.scrollTo(0, 0);
   customInput.classList.remove("selected");
 
   document.getElementById("selected-days-text").textContent =
-    "処方日数を選んでね";
+    "";
 
   document.getElementById("result-date").textContent = "— / —";
   document.getElementById("result-detail").textContent =
